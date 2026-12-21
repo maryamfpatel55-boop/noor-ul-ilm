@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOOR-UL-ILM | Madrasa Portal</title>
+  <meta name="description" content="NOOR-UL-ILM - A place for learning, knowledge and growth.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #faf8f1;
+      color: #24352d;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #123c2e;
+      color: white;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: #e7c779;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 85px 20px;
+      background: linear-gradient(135deg, #123c2e, #1d5943);
+      color: white;
+    }
+
+    .hero .arabic {
+      color: #e7c779;
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 25px;
+      color: #e7e9df;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #e7c779;
+      color: #173b2e;
+      padding: 12px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .section {
+      padding: 55px 7%;
+      text-align: center;
+    }
+
+    .section h2 {
+      color: #174532;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      color: #68766e;
+      margin-bottom: 30px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 28px 20px;
+      border-radius: 12px;
+      border: 1px solid #e9e3d4;
+      box-shadow: 0 4px 14px #00000008;
+    }
+
+    .card .symbol {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: #174532;
+      margin-bottom: 8px;
+    }
+
+    .about {
+      background: #f0eddf;
+    }
+
+    footer {
+      background: #123c2e;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    footer p {
+      color: #e7c779;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav a {
+        margin: 0 7px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">NOOR-UL-ILM</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="arabic">نور العلم</div>
+    <h1>Welcome to NOOR-UL-ILM</h1>
+    <p>
+      A journey of knowledge, faith and learning.
+      Discover the light of Islamic education with us.
+    </p>
+    <a href="#courses" class="btn">Explore Courses</a>
+  </section>
+
+  <section class="section about" id="about">
+    <h2>About Our Institution</h2>
+    <p>
+      NOOR-UL-ILM is a digital learning platform
+      designed to make Islamic education accessible
+      through a simple and organized learning experience.
+    </p>
+  </section>
+
+  <section class="section" id="courses">
+    <h2>Our Learning Portal</h2>
+    <p class="section-intro">
+      Everything you need for your learning journey.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="symbol">📚</div>
+        <h3>Courses</h3>
+        <p>Explore your Islamic learning courses.</p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">📝</div>
+        <h3>Assignments</h3>
+        <p>Access and submit your assignments.</p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">📖</div>
+        <h3>Study Materials</h3>
+        <p>Learn with notes and study resources.</p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">📢</div>
+        <h3>Announcements</h3>
+        <p>Stay updated with important notices.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="contact">
+    <h2>Begin Your Learning Journey</h2>
+    <p>Knowledge is a light that guides the way.</p>
+  </section>
+
+  <footer>
+    <strong>NOOR-UL-ILM | نور العلم</strong>
+    <p>Learning • Faith • Excellence</p>
+    <p>© 2026 NOOR-UL-ILM. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
