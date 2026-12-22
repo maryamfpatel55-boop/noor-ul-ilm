@@ -49,7 +49,16 @@
       margin-top: 12px;
       cursor: pointer;
     }
-    #message { margin-top: 15px; min-height: 20px; }
+    button:disabled { opacity: 0.6; }
+    .forgot {
+      background: none;
+      color: #174532;
+      border: none;
+      padding: 8px;
+      font-size: 14px;
+      text-decoration: underline;
+    }
+    #message { margin-top: 15px; min-height: 20px; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -64,6 +73,10 @@
       <input id="password" type="password" placeholder="Password" required>
       <button id="loginButton" type="submit">Login Securely</button>
     </form>
+
+    <button class="forgot" id="forgotButton" type="button">
+      Forgot Password?
+    </button>
 
     <p id="message" role="status"></p>
   </main>
@@ -80,6 +93,7 @@
     const form = document.getElementById("loginForm");
     const message = document.getElementById("message");
     const button = document.getElementById("loginButton");
+    const forgotButton = document.getElementById("forgotButton");
 
     form.addEventListener("submit", async function(event) {
       event.preventDefault();
@@ -112,7 +126,6 @@
 
         message.style.color = "green";
         message.textContent = "Login successful!";
-
         window.location.href = "admin-dashboard.html";
 
       } catch (error) {
@@ -121,6 +134,37 @@
       } finally {
         button.disabled = false;
         button.textContent = "Login Securely";
+      }
+    });
+
+    forgotButton.addEventListener("click", async function() {
+      const email = document.getElementById("email").value.trim();
+
+      if (!email) {
+        message.style.color = "crimson";
+        message.textContent = "Please enter your registered Admin Email first.";
+        return;
+      }
+
+      forgotButton.disabled = true;
+      message.textContent = "Sending password reset email...";
+
+      try {
+        const { error } = await db.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + "/reset-password.html"
+        });
+
+        if (error) throw error;
+
+        message.style.color = "green";
+        message.textContent =
+          "Password reset email sent. Please check your inbox.";
+
+      } catch (error) {
+        message.style.color = "crimson";
+        message.textContent = error.message || "Unable to send reset email.";
+      } finally {
+        forgotButton.disabled = false;
       }
     });
   </script>
