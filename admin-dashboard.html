@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | NOOR-UL-ILM</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f1;color:#26382e}
+header{background:#123c2e;color:white;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:21px;font-weight:bold;color:#e7c779}
+.header-right{display:flex;align-items:center;gap:12px}
+button{cursor:pointer;border:0;border-radius:7px;padding:11px 16px;font-weight:bold}
+.logout{background:#e7c779;color:#173b2e}
+.layout{display:flex;min-height:calc(100vh - 62px)}
+aside{width:230px;background:#194634;padding:25px 15px;color:white}
+aside h3{color:#e7c779;margin:0 10px 20px}
+aside a{display:block;color:white;text-decoration:none;padding:13px 12px;border-radius:7px;margin:5px 0}
+aside a.active,aside a:hover{background:#2c624b}
+main{flex:1;padding:28px;min-width:0}
+.welcome{margin-bottom:25px}
+.welcome h1{margin:0 0 7px;color:#174532}
+.welcome p{color:#718077;margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:white;padding:22px;border-radius:12px;border:1px solid #e5e9e2;box-shadow:0 3px 12px #00000008}
+.card .label{color:#718077;font-size:14px}
+.card .number{font-size:30px;font-weight:bold;color:#174532;margin-top:12px}
+.card .symbol{font-size:24px;margin-bottom:12px}
+.panel{background:white;margin-top:25px;padding:22px;border-radius:12px;border:1px solid #e5e9e2}
+.panel h2{font-size:19px;color:#174532;margin:0 0 15px}
+#noticeList{padding-left:20px;color:#52645a}
+#noticeList li{margin:10px 0}
+.status{font-size:14px;margin:12px 0;color:#637369}
+.error{color:#b42318}
+.quick-links{display:flex;flex-wrap:wrap;gap:10px}
+.quick-links button{background:#e9f0e9;color:#174532}
+footer{text-align:center;padding:20px;color:#78857c;font-size:13px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ header{padding:14px;flex-wrap:wrap}
+ .brand{font-size:18px}
+ .layout{display:block}
+ aside{width:100%;padding:10px;display:flex;overflow-x:auto;gap:5px}
+ aside h3{display:none}
+ aside a{white-space:nowrap;margin:0;padding:11px}
+ main{padding:18px 13px}
+ .cards{gap:10px}
+ .card{padding:15px}
+ .card .number{font-size:25px}
+ .card .label{font-size:12px}
+ .panel{padding:17px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">NOOR-UL-ILM | نور العلم</div>
+  <div class="header-right">
+    <span>Admin Portal</span>
+    <button class="logout" id="logoutBtn">Logout</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <h3>ADMIN MENU</h3>
+    <a href="admin-dashboard.html" class="active">🏠 Dashboard</a>
+    <a href="#students">👩‍🎓 Students</a>
+    <a href="#teachers">👩‍🏫 Teachers</a>
+    <a href="#courses">📚 Courses</a>
+    <a href="#enrollments">📝 Enrollments</a>
+    <a href="#notices">📢 Notices</a>
+  </aside>
+
+  <main>
+    <section class="welcome">
+      <h1>Welcome, Admin!</h1>
+      <p>Manage your Madrasa from one place.</p>
+      <div id="status" class="status">Checking your account...</div>
+    </section>
+
+    <section class="cards">
+      <div class="card" id="students">
+        <div class="symbol">👩‍🎓</div>
+        <div class="label">Total Students</div>
+        <div class="number" id="studentCount">—</div>
+      </div>
+      <div class="card" id="teachers">
+        <div class="symbol">👩‍🏫</div>
+        <div class="label">Total Teachers</div>
+        <div class="number" id="teacherCount">—</div>
+      </div>
+      <div class="card" id="courses">
+        <div class="symbol">📚</div>
+        <div class="label">Total Courses</div>
+        <div class="number" id="courseCount">—</div>
+      </div>
+      <div class="card" id="enrollments">
+        <div class="symbol">📝</div>
+        <div class="label">Total Enrollments</div>
+        <div class="number" id="enrollmentCount">—</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Quick Access</h2>
+      <div class="quick-links">
+        <button onclick="showMessage('Student management will be added in the next step.')">Manage Students</button>
+        <button onclick="showMessage('Teacher management will be added in the next step.')">Manage Teachers</button>
+        <button onclick="showMessage('Course management will be added in the next step.')">Manage Courses</button>
+        <button onclick="showMessage('Notice management will be added in the next step.')">Manage Notices</button>
+      </div>
+      <div id="quickMessage" class="status"></div>
+    </section>
+
+    <section class="panel" id="notices">
+      <h2>Recent Notices</h2>
+      <ul id="noticeList">
+        <li>Loading notices...</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>NOOR-UL-ILM | Learning • Faith • Excellence</footer>
+
+<script>
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const statusBox = document.getElementById("status");
+
+function showMessage(message) {
+  document.getElementById("quickMessage").textContent = message;
+}
+
+async function loadDashboard() {
+  try {
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getUser();
+
+    if (sessionError || !sessionData.user) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    const user = sessionData.user;
+
+    const { data: profile, error: profileError } = await db
+      .from("profiles")
+      .select("full_name, role")
+      .eq("id", user.id)
+      .single();
+
+    if (profileError || !profile || profile.role !== "admin") {
+      await db.auth.signOut();
+      window.location.replace("login.html");
+      return;
+    }
+
+    document.querySelector(".welcome h1").textContent =
+      "Welcome, " + profile.full_name + "!";
+
+    statusBox.textContent = "Signed in securely as Admin.";
+
+    const [students, teachers, courses, enrollments, notices] =
+      await Promise.all([
+        db.from("profiles").select("*", {count:"exact",head:true}).eq("role","student"),
+        db.from("profiles").select("*", {count:"exact",head:true}).eq("role","teacher"),
+        db.from("courses").select("*", {count:"exact",head:true}),
+        db.from("enrollments").select("*", {count:"exact",head:true}),
+        db.from("notices").select("title, content, created_at").order("created_at",{ascending:false}).limit(5)
+      ]);
+
+    const results = [students, teachers, courses, enrollments];
+    const errorResult = results.find(result => result.error);
+
+    if (errorResult) {
+      throw errorResult.error;
+    }
+
+    document.getElementById("studentCount").textContent = students.count ?? 0;
+    document.getElementById("teacherCount").textContent = teachers.count ?? 0;
+    document.getElementById("courseCount").textContent = courses.count ?? 0;
+    document.getElementById("enrollmentCount").textContent = enrollments.count ?? 0;
+
+    const noticeList = document.getElementById("noticeList");
+    noticeList.innerHTML = "";
+
+    if (notices.error) {
+      noticeList.textContent = "Could not load notices.";
+    } else if (!notices.data || notices.data.length === 0) {
+      noticeList.textContent = "No notices published yet.";
+    } else {
+      notices.data.forEach(notice => {
+        const item = document.createElement("li");
+        const title = document.createElement("strong");
+        const content = document.createElement("p");
+        title.textContent = notice.title;
+        content.textContent = notice.content;
+        item.appendChild(title);
+        item.appendChild(content);
+        noticeList.appendChild(item);
+      });
+    }
+
+  } catch (error) {
+    statusBox.textContent = "Dashboard error: " + error.message;
+    statusBox.classList.add("error");
+  }
+}
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  const { error } = await db.auth.signOut();
+  if (error) {
+    statusBox.textContent = "Logout failed: " + error.message;
+    return;
+  }
+  window.location.replace("login.html");
+});
+
+loadDashboard();
+</script>
+</body>
+</html>
